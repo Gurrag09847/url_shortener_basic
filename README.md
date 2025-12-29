@@ -185,7 +185,7 @@ url_short/
 │       └── main.go              # Application entry point & DB setup
 ├── internal/
 │   ├── database/
-│   │   └── database.go          # Database connection
+│   │   └── db.go          # Database connection
 │   ├── server/
 │   │   ├── server.go            # HTTP server setup
 │   │   └── routes.go            # Route definitions & middleware
