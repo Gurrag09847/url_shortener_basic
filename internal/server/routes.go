@@ -13,11 +13,11 @@ func (s *Server) HandleRoutes() http.Handler {
 		w.Write([]byte("Hello World"))
 	})
 
-	mux.HandleFunc("POST /shorten", s.shortenerHandler.CreateURLHandler)
-	mux.HandleFunc("GET /shorten/{short_code}", s.shortenerHandler.GetURLByCodeHandler)
-	mux.HandleFunc("PUT /shorten/{short_code}", s.shortenerHandler.UpdateURLHandler)
-	mux.HandleFunc("DELETE /shorten/{short_code}", s.shortenerHandler.DeleteURLHandler)
-	mux.HandleFunc("GET /shorten/{short_code}/stats", s.shortenerHandler.GetURLStatsHandler)
+	mux.HandleFunc("POST /shorten", s.shortenerHandler.CreateURL)
+	mux.HandleFunc("GET /shorten/{short_code}", s.shortenerHandler.GetURLByCode)
+	mux.HandleFunc("PUT /shorten/{short_code}", s.shortenerHandler.UpdateURL)
+	mux.HandleFunc("DELETE /shorten/{short_code}", s.shortenerHandler.DeleteURL)
+	mux.HandleFunc("GET /shorten/{short_code}/stats", s.shortenerHandler.GetURLStats)
 
 	return loggingMiddleware(mux)
 }

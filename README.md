@@ -11,6 +11,7 @@ A simple and efficient URL shortening service built with Go. This project is par
 - Track URL access statistics
 - RESTful API design
 - Automatic database initialization
+- Request logging middleware
 
 ## Tech Stack
 
@@ -65,13 +66,21 @@ PORT=8080
 DB_PATH=./urls.db
 ```
 
-> **Note:** Check your server configuration for the actual port and environment variables used.
+> **Note:** Check your server configuration for the actual port being used.
 
 ## API Endpoints
 
+### Health Check
+```bash
+GET /hello
+
+# Response: 200 OK
+Hello World
+```
+
 ### Create Short URL
 ```bash
-POST /api/shorten
+POST /shorten
 Content-Type: application/json
 
 {
@@ -90,7 +99,7 @@ Content-Type: application/json
 
 ### Get Original URL
 ```bash
-GET /api/shorten/{short_code}
+GET /shorten/{short_code}
 
 # Response: 200 OK
 {
@@ -104,7 +113,7 @@ GET /api/shorten/{short_code}
 
 ### Update Short URL
 ```bash
-PUT /api/shorten/{short_code}
+PUT /shorten/{short_code}
 Content-Type: application/json
 
 {
@@ -123,14 +132,14 @@ Content-Type: application/json
 
 ### Delete Short URL
 ```bash
-DELETE /api/shorten/{short_code}
+DELETE /shorten/{short_code}
 
 # Response: 204 No Content
 ```
 
 ### Get URL Statistics
 ```bash
-GET /api/shorten/{short_code}/stats
+GET /shorten/{short_code}/stats
 
 # Response: 200 OK
 {
@@ -145,24 +154,27 @@ GET /api/shorten/{short_code}/stats
 
 ## Example Usage
 ```bash
+# Test the server
+curl http://localhost:8080/hello
+
 # Create a short URL
-curl -X POST http://localhost:8080/api/shorten \
+curl -X POST http://localhost:8080/shorten \
   -H "Content-Type: application/json" \
   -d '{"url": "https://github.com/Gurrag09847/url_short"}'
 
 # Get the original URL (access count increments automatically)
-curl http://localhost:8080/api/shorten/abc12345
+curl http://localhost:8080/shorten/abc12345
 
 # Update a short URL
-curl -X PUT http://localhost:8080/api/shorten/abc12345 \
+curl -X PUT http://localhost:8080/shorten/abc12345 \
   -H "Content-Type: application/json" \
   -d '{"url": "https://github.com/updated"}'
 
 # Get statistics
-curl http://localhost:8080/api/shorten/abc12345/stats
+curl http://localhost:8080/shorten/abc12345/stats
 
 # Delete a short URL
-curl -X DELETE http://localhost:8080/api/shorten/abc12345
+curl -X DELETE http://localhost:8080/shorten/abc12345
 ```
 
 ## Project Structure
@@ -175,7 +187,8 @@ url_short/
 │   ├── database/
 │   │   └── database.go          # Database connection
 │   ├── server/
-│   │   └── server.go            # HTTP server setup
+│   │   ├── server.go            # HTTP server setup
+│   │   └── routes.go            # Route definitions & middleware
 │   ├── shortener/
 │   │   ├── handler.go           # HTTP handlers
 │   │   ├── service.go           # Business logic
@@ -211,6 +224,7 @@ CREATE TABLE IF NOT EXISTS urls (
 - **Collision Handling:** The service retries if a generated code already exists
 - **Input Validation:** URLs are validated before being stored
 - **RESTful Design:** Standard HTTP methods and status codes
+- **Request Logging:** All requests are logged with method and path
 
 ## Error Responses
 
